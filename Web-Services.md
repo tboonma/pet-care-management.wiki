@@ -198,11 +198,11 @@ phone (string): customer's phone number (optional)
 **Require officer permission**   
 **Parameters:**
 ```
-firstName (string): Customer's first name, 
-lastName (string): Customer's last name,   
-gender (string): Customer's gender,
-address (string): Customer's full residential address,
-email (string): Customer's email,
+firstName (string): Customer's first name 
+lastName (string): Customer's last name  
+gender (string): Customer's gender
+address (string): Customer's full residential address
+email (string): Customer's email
 phoneNumber (string): Customer's phone number
 ```
 **Response status code:** `200`   
