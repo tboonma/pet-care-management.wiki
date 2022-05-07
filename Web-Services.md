@@ -27,7 +27,7 @@ Content-type: application/json
 **Response status code:** `200`   
 **Response Body:**   
 ```json
-{
+[
     {
         "id": 1, 
         "name": "FooFoo", 
@@ -43,15 +43,16 @@ Content-type: application/json
         "birthyear": 2019
     }, 
     ...
-}
+[
 ```
 
-### Get pet information
-**Request:** `GET /api/get-pet`   
+### Get pet information by ID
+**Request:** `GET /api/get-pet-by-id`   
 **Header:** basic header described above   
+**Require owner permission or officer permission**   
 **Parameters:**
 ```
-petId (string): Pet identification number
+petId (string): Pet identification number (optional)
 ```
 **Response status code:** `200`   
 **Response Body:**   
@@ -65,10 +66,35 @@ petId (string): Pet identification number
 }
 ```
 
+### Search pet
+**Request:** `GET /api/search`   
+**Header:** basic header described above   
+**Parameters:**
+```
+pet_name (string): Pet name (optional)
+owner_id (string): Owner identification string (optional)
+pet_type (string): Pet category name (optional)
+```
+**Response status code:** `200`   
+**Response Body:**   
+```json
+[
+    {
+        "id": 1, 
+        "name": "FooFoo"
+    }, 
+    {
+        "id": 2, 
+        "name": "FeeFee"
+    }, 
+    ...
+]
+```
+
 ### Get Pet Care service
 **Request:** `GET /api/leave-pet`   
 **Header:** basic header described above   
-**Authorization must be the owner**
+**Authorization must be the owner**   
 **Parameters:**
 ```
 petId (string): Pet identification number
