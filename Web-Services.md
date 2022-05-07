@@ -94,7 +94,7 @@ pet_type (string): Pet category name (optional)
 ### Get Pet Care service
 **Request:** `GET /api/leave-pet`   
 **Header:** basic header described above   
-**Authorization must be the owner**   
+**Require owner permission or officer permission**   
 **Parameters:**
 ```
 petId (string): Pet identification number
