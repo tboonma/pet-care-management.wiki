@@ -52,7 +52,7 @@ Content-type: application/json
 **Require owner permission or officer permission**   
 **Parameters:**
 ```
-petId (string): Pet identification number (optional)
+petId (string): Pet identification number
 ```
 **Response status code:** `200`   
 **Response Body:**   
@@ -67,7 +67,7 @@ petId (string): Pet identification number (optional)
 ```
 
 ### Search pet
-**Request:** `GET /api/search`   
+**Request:** `GET /api/search-pet`   
 **Header:** basic header described above   
 **Parameters:**
 ```
@@ -139,5 +139,83 @@ petId (string): Pet identification number
         "phoneNumber": "0869696969"
     }, 
     ...
+]
+```
+
+### Get pet information by ID
+**Request:** `GET /api/get-customer-by-id`   
+**Header:** basic header described above   
+**Require officer permission**   
+**Parameters:**
+```
+customerId (string): Customer identification number
+```
+**Response status code:** `200`   
+**Response Body:**   
+```json
+{
+    "id": 1, 
+    "firstName": "Wachi", 
+    "lastName": "Mahee",   
+    "gender": "Male",
+    "address": "15 Siam, Bangkok, 16969",
+    "email": "wachi@mail.com",
+    "phoneNumber": "0869696969"
+} 
+```
+
+### Search for customer
+**Request:** `GET /api/search-customer`   
+**Header:** basic header described above   
+**Require officer permission**   
+**Parameters:**
+```
+firstName (string): customer's first name (optional)
+lastName (string): customer's last name (optional)
+phone (string): customer's phone number (optional)
+```
+**Response status code:** `200`   
+**Response Body:**   
+```json
+[
+    {
+        "id": 1, 
+        "firstName": "Wachi", 
+        "lastName": "Mahee",   
+    }, 
+    {
+        "id": 2, 
+        "firstName": "Koi", 
+        "lastName": "Mahee",   
+    }, 
+    ...
+]
+```
+
+### Add new customer
+**Request:** `GET /api/add-customer`   
+**Header:** basic header described above   
+**Require officer permission**   
+**Parameters:**
+```
+firstName (string): Customer's first name, 
+lastName (string): Customer's last name,   
+gender (string): Customer's gender,
+address (string): Customer's full residential address,
+email (string): Customer's email,
+phoneNumber (string): Customer's phone number
+```
+**Response status code:** `200`   
+**Response Body:**   
+```json
+[
+    "status": "complete",
+    "id": 1, 
+    "firstName": "Wachi", 
+    "lastName": "Mahee",   
+    "gender": "Male",
+    "address": "15 Siam, Bangkok, 16969",
+    "email": "wachi@mail.com",
+    "phoneNumber": "0869696969"
 ]
 ```
