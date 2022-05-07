@@ -43,7 +43,7 @@ Content-type: application/json
         "birthyear": 2019
     }, 
     ...
-[
+]
 ```
 
 ### Get pet information by ID
@@ -110,4 +110,34 @@ petId (string): Pet identification number
     "gender": "Male", 
     "birthyear": 2020
 }
+```
+
+### Get list of all customers
+**Request:** `GET /api/all-customers`   
+**Header:** basic header described above   
+**Require officer permission**   
+**Response status code:** `200`   
+**Response Body:**   
+```json
+[
+    {
+        "id": 1, 
+        "firstName": "Wachi", 
+        "lastName": "Mahee",   
+        "gender": "Male",
+        "address": "15 Siam, Bangkok, 16969",
+        "email": "wachi@mail.com",
+        "phoneNumber": "0869696969"
+    }, 
+    {
+        "id": 1, 
+        "firstName": "Koi", 
+        "lastName": "Mahee",   
+        "gender": "Female",
+        "address": "15 Siam, Bangkok, 16969",
+        "email": "koi@mail.com",
+        "phoneNumber": "0869696969"
+    }, 
+    ...
+]
 ```
