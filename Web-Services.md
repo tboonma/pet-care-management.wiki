@@ -77,7 +77,7 @@ petId (string): Pet identification number
 **Response Body:**   
 ```json
 {
-    "status": complete,
+    "status": "complete",
     "id": 3, 
     "name": "BuBu", 
     "type": "Persian Cat", 
