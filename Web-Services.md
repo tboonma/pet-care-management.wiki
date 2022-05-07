@@ -20,13 +20,68 @@ Content-type: application/json
 ```
 
 ## Request Examples
+
 ### Get all pets in service
 **Request:** `GET /api/all-in-service`   
 **Header:** basic header described above   
 **Response status code:** `200`   
 **Response Body:**   
-```
+```json
 {
+    {
+        "id": 1, 
+        "name": "FooFoo", 
+        "type": "Dog", 
+        "gender": "Male", 
+        "birthyear": 2017
+    }, 
+    {
+        "id": 2, 
+        "name": "FeeFee", 
+        "type": "Persian Cat", 
+        "gender": "Male", 
+        "birthyear": 2019
+    }, 
+    ...
+}
+```
 
+### Get pet information
+**Request:** `GET /api/get-pet`   
+**Header:** basic header described above   
+**Parameters:**
+```
+petId (string): Pet identification number
+```
+**Response status code:** `200`   
+**Response Body:**   
+```json
+{
+    "id": 2, 
+    "name": "FeeFee", 
+    "type": "Persian Cat", 
+    "gender": "Male", 
+    "birthyear": 2019
+}
+```
+
+### Get Pet Care service
+**Request:** `GET /api/leave-pet`   
+**Header:** basic header described above   
+**Authorization must be the owner**
+**Parameters:**
+```
+petId (string): Pet identification number
+```
+**Response status code:** `200`   
+**Response Body:**   
+```json
+{
+    "status": complete,
+    "id": 3, 
+    "name": "BuBu", 
+    "type": "Persian Cat", 
+    "gender": "Male", 
+    "birthyear": 2020
 }
 ```
