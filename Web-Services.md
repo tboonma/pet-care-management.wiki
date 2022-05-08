@@ -91,8 +91,8 @@ pet_type (string): Pet category name (optional)
 ]
 ```
 
-### Get Pet Care service
-**Request:** `GET /api/leave-pet`   
+### Make a Pet Care Service
+**Request:** `PUT /api/leave-pet`   
 **Header:** basic header described above   
 **Require owner permission or officer permission**   
 **Parameters:**
@@ -193,7 +193,7 @@ phone (string): customer's phone number (optional)
 ```
 
 ### Add new customer
-**Request:** `GET /api/add-customer`   
+**Request:** `PUT /api/add-customer`   
 **Header:** basic header described above   
 **Require officer permission**   
 **Parameters:**
